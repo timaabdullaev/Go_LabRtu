@@ -57,6 +57,7 @@ func SplitChunks(nums []int, k int) [][]int {
 	return chunks
 }
 
+// AI (Claude): prompt "what should I write for grade 6"
 // I used the skeleton and hints; the loop conditions and appends are my own
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
 func MergeTwo(a, b []int) []int {
@@ -78,6 +79,7 @@ func MergeTwo(a, b []int) []int {
 	return result
 }
 
+// AI (Claude): prompt "now grade 7" and "here grade 7" (fix of my loop)
 // Ai used for fixed version and fixing some bugs
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
 func MergeAll(chunks [][]int) []int {
@@ -90,6 +92,7 @@ func MergeAll(chunks [][]int) []int {
 	return result
 }
 
+// AI (Claude): prompt "now grade 8" (WaitGroup skeleton and hints)
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
 func SortChunks(chunks [][]int, sortFn func([]int)) {
@@ -106,6 +109,7 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 	wg.Wait()
 }
 
+// // AI (Claude): prompt "check" on my ConcurrentSort
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
 // nums itself must not change.                                        (grade 9)
