@@ -11,6 +11,7 @@ const (
 	StudentID      = "251ADB075"
 )
 
+// Ai used for running files and checking results
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
 func ChunkCount(n int) int {
@@ -20,29 +21,67 @@ func ChunkCount(n int) int {
 	return int(math.Ceil(math.Sqrt(float64(n))))
 }
 
+// Ai used for running files and checking results
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
 func SplitChunks(nums []int, k int) [][]int {
 	// TODO
-	return nil
+	if k <= 0 {
+		return nil
+	}
+	n := len(nums)
+	base := n / k
+	rem := n % k
+
+	chunks := make([][]int, k)
+	start := 0
+	for i := 0; i < k; i++ {
+		size := base
+		if i < rem {
+			size++
+		}
+		if size == 0 {
+			chunks[i] = []int{}
+		} else {
+			end := start + size
+			chunks[i] = nums[start:end:end]
+			start = end
+		}
+	}
+	return chunks
 }
 
+// I used the skeleton and hints; the loop conditions and appends are my own
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
 func MergeTwo(a, b []int) []int {
-	// TODO
-	return nil
+	result := make([]int, 0, len(a)+len(b)) // new slice, so a and b are never touched
+	i, j := 0, 0
+
+	for i < len(a) && j < len(b) {
+		if a[i] <= b[j] {
+			result = append(result, a[i])
+			i++
+		} else {
+			result = append(result, b[j])
+			j++
+		}
+	}
+
+	result = append(result, a[i:]...)
+	result = append(result, b[j:]...)
+	return result
 }
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
 func MergeAll(chunks [][]int) []int {
-	// TODO
+
 	return nil
 }
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
 func SortChunks(chunks [][]int, sortFn func([]int)) {
-	// TODO
+
 }
 
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
@@ -56,6 +95,6 @@ func ConcurrentSort(nums []int) []int {
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
 func ParseNumbers(text string) ([]int, error) {
-	// TODO
+
 	return nil, nil
 }
