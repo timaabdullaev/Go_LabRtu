@@ -1,10 +1,13 @@
 // Timur Abdullaev 251ADB075
-// Resources used: Claude
+// Resources used: Claude https://claude.ai/chat/5ab9cc26-9a3a-451c-bb94-996b6aa748a3
 
 package main
 
 import (
+	"fmt"
 	"math"
+	"strconv"
+	"strings"
 	"sync"
 )
 
@@ -117,9 +120,27 @@ func ConcurrentSort(nums []int) []int {
 	return MergeAll(chunks) // fix 3: return the merged result
 }
 
+// Ai used for running files and checking results and fixing some bugs
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
 func ParseNumbers(text string) ([]int, error) {
+	var nums []int
 
-	return nil, nil
+	lines := strings.Split(text, "\n")
+
+	for i, line := range lines {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+
+		n, err := strconv.Atoi(line)
+		if err != nil {
+			return nil, fmt.Errorf("line %d: invalid integer %q", i+1, line)
+		}
+
+		nums = append(nums, n)
+	}
+
+	return nums, nil
 }
